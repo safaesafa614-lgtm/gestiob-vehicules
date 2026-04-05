@@ -1,0 +1,35 @@
+<?php
+require_once 'config/database.php';
+$stmt = $pdo->query("SELECT * FROM vehicule");
+$vehicules = $stmt->fetchAll();
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <h1>Gestion des véhicules</h1>
+    <a href="ajouter.php" class="btn btn-success">Ajouter</a>
+    <table class="table">
+        <thead class="table-dark">
+            <tr><th>Matricule</th><th>Modèle</th><th>CV</th><th>Km</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <?php foreach ($vehicules as $v): ?>
+            <tr>
+                <td><?= htmlspecialchars($v['matricule']) ?></td>
+                <td><?= htmlspecialchars($v['modele']) ?></td>
+                <td><?= $v['puissance_fiscale'] ?></td>
+                <td><?= number_format($v['kilometrage'], 0, ',', ' ') ?> km</td>
+                <td><?= date('d/m/Y', strtotime($v['date_achat'])) ?></td>
+                <td>
+                    <a href="modifier.php?id=<?= $v['id'] ?>" class="btn btn-warning">Modifier</a>
+                    <a href="supprimer.php?id=<?= $v['id'] ?>" class="btn btn-danger" onclick="return confirm('Supprimer ?')">Supprimer</a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</body>
+</html>
